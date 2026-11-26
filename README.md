@@ -11,6 +11,7 @@
 **A fast, fully native macOS, iPadOS and iOS client for open-source IP-KVMs.**<br>
 JetKVM · Luckfox PicoKVM · PiKVM · NanoKVM · TinyPilot — one app, no browser tab.
 
+[![Download on the App Store](https://img.shields.io/badge/App%20Store-Download-0D96F6?style=flat-square&logo=appstore&logoColor=white)](https://apps.apple.com/app/kvm-client/id6825693914)
 [![Platforms](https://img.shields.io/badge/platforms-macOS%2014%20%7C%20iPadOS%2017%20%7C%20iOS%2017-0B0D14?style=flat-square&logo=apple)](#requirements)
 [![Swift](https://img.shields.io/badge/Swift-SwiftUI-F05138?style=flat-square&logo=swift&logoColor=white)](#architecture)
 [![WebRTC](https://img.shields.io/badge/video-WebRTC%20%7C%20H.264%20%7C%20MJPEG-5EEBD4?style=flat-square)](#how-it-works)
@@ -118,6 +119,12 @@ flowchart LR
 2. **Identify it** — cheap fingerprints (`/device/status`, `/api/auth/check`, `/api/vm/info`, `/api/status`) tell the firmware apart.
 3. **Speak its protocol** — a `KVMDriver` handles login, video and HID. The rest of the app only sees normalized input (HID usages, a 0–32767 pointer, wheel notches) and a video feed.
 
+## Download
+
+**[KVM Client on the App Store](https://apps.apple.com/app/kvm-client/id6825693914)** — free, for Mac, iPhone and iPad. Published by [Aroneus](https://aroneus.com). More about the project: [duman.io/en/projects/kvm-client](https://duman.io/en/projects/kvm-client).
+
+The App Store build is sandboxed: <kbd>⌘</kbd><kbd>Space</kbd> and Mission Control stay with macOS. To capture every shortcut, [build from source](#build-from-source).
+
 ## Requirements
 
 - **macOS 14** Sonoma or later, **iOS / iPadOS 17** or later
@@ -184,7 +191,7 @@ KVM Client stands on the shoulders of the open-source KVM community:
 
 ## Author
 
-Made by Haydar Duman: [duman.io](https://duman.io).
+Made by Haydar Duman: [duman.io](https://duman.io/en/projects/kvm-client). Published on the App Store by [Aroneus](https://aroneus.com).
 
 ## License
 
