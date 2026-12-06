@@ -122,6 +122,10 @@ extension KVMDriver {
 /// Shared WebRTC factory (JetKVM data channels, Janus streams on PiKVM / TinyPilot).
 enum WebRTCFactory {
     static let shared: RTCPeerConnectionFactory = {
+        // Show each frame as soon as it is decoded instead of holding it in the jitter buffer
+        // (~40 ms on a LAN): a remote desktop wants latency, not smooth playback.
+        // Must be set before the factory exists.
+        RTCInitFieldTrialDictionary(["WebRTC-ForcePlayoutDelay": "min_ms:0,max_ms:0"])
         RTCInitializeSSL()
         #if os(iOS)
         // No audio is used: keep WebRTC from configuring and activating AVAudioSession
