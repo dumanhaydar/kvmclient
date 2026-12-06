@@ -534,6 +534,16 @@
         }
       }
     },
+    "Hide Mac Pointer": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masquer le pointeur du Mac"
+          }
+        }
+      }
+    },
     "Home": {
       "localizations": {
         "fr": {

@@ -6,6 +6,8 @@ import WebRTC
 struct RemoteScreenView {
     let session: KVMSession
     var capturesSystemShortcuts = true
+    /// macOS: hide the Mac pointer over the video, leaving only the remote one.
+    var hidesLocalCursor = false
     /// iOS/iPadOS: on-screen keyboard with an extra-keys bar. Reset to false when the user dismisses it.
     var showsSoftwareKeyboard: Binding<Bool> = .constant(false)
 }
@@ -54,6 +56,7 @@ extension RemoteScreenView: NSViewRepresentable {
 
     func updateNSView(_ view: MacScreenView, context: Context) {
         view.capturesSystemShortcuts = capturesSystemShortcuts
+        view.hidesLocalCursor = hidesLocalCursor
         view.attach(feed: session.video)
         view.sourceSize = session.sourceSize
     }
@@ -137,6 +140,19 @@ final class MacScreenView: NSView, RTCVideoViewDelegate {
         videoView.frame = currentVideoRect
         layerView.frame = currentVideoRect
         aspectLock.viewDidLayout()
+        window?.invalidateCursorRects(for: self)
+    }
+
+    // MARK: Local pointer
+
+    var hidesLocalCursor = false {
+        didSet { if hidesLocalCursor != oldValue { window?.invalidateCursorRects(for: self) } }
+    }
+
+    private static let invisibleCursor = NSCursor(image: NSImage(size: NSSize(width: 1, height: 1)), hotSpot: .zero)
+
+    override func resetCursorRects() {
+        if hidesLocalCursor { addCursorRect(currentVideoRect, cursor: Self.invisibleCursor) }
     }
 
     func videoView(_ videoView: RTCVideoRenderer, didChangeVideoSize size: CGSize) {

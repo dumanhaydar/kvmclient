@@ -37,6 +37,7 @@ final class KVMSession {
     @ObservationIgnored private var pendingMouse: (x: Int, y: Int, buttons: Int)?
     @ObservationIgnored private var lastMouseButtons = 0
     @ObservationIgnored private var mouseFlushScheduled = false
+    @ObservationIgnored private var lastMouseSent: Date?
     @ObservationIgnored private var typingTask: Task<Void, Never>?
     @ObservationIgnored private var statsSampler = WebRTCStatsSampler()
     @ObservationIgnored private var lastStatsSample: Date?
@@ -198,25 +199,30 @@ final class KVMSession {
         }
     }
 
-    /// Absolute pointer in 0...32767 on both axes. Moves are coalesced to ~120 Hz;
-    /// button changes are sent immediately.
+    /// Absolute pointer in 0...32767 on both axes. Moves are limited to ~120 Hz: the first one
+    /// goes out at once, later ones within the same 8 ms are merged into the last position.
+    /// Button changes are sent immediately.
     func sendAbsoluteMouse(x: Int, y: Int, buttons: Int) {
         pendingMouse = (x, y, buttons)
-        if buttons != lastMouseButtons {
+        let elapsed = lastMouseSent.map { Date().timeIntervalSince($0) } ?? .infinity
+        if buttons != lastMouseButtons || (elapsed >= Self.mouseInterval && !mouseFlushScheduled) {
             flushMouse()
             return
         }
         guard !mouseFlushScheduled else { return }
         mouseFlushScheduled = true
-        DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(8)) { [weak self] in
+        DispatchQueue.main.asyncAfter(deadline: .now() + max(Self.mouseInterval - elapsed, 0)) { [weak self] in
             self?.flushMouse()
         }
     }
+
+    private static let mouseInterval: TimeInterval = 0.008
 
     private func flushMouse() {
         mouseFlushScheduled = false
         guard let mouse = pendingMouse else { return }
         pendingMouse = nil
+        lastMouseSent = Date()
         lastMouseButtons = mouse.buttons
         driver?.sendAbsoluteMouse(x: mouse.x, y: mouse.y, buttons: mouse.buttons)
     }

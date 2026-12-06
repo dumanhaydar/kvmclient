@@ -10,6 +10,7 @@ struct SessionView: View {
     @State private var showsSoftwareKeyboard = Screenshots.showsKeyboard
     @State private var showsReleaseHint = false
     @AppStorage("showsStreamStats") private var showsStats = false
+    @AppStorage("hidesLocalCursor") private var hidesLocalCursor = false
     #if os(iOS)
     @Environment(\.verticalSizeClass) private var verticalSizeClass
     #endif
@@ -41,6 +42,7 @@ struct SessionView: View {
             case .connected:
                 RemoteScreenView(session: session,
                                  capturesSystemShortcuts: capturesShortcuts,
+                                 hidesLocalCursor: hidesLocalCursor,
                                  showsSoftwareKeyboard: $showsSoftwareKeyboard)
                     #if os(iOS)
                     .ignoresSafeArea(.container)
@@ -155,6 +157,9 @@ struct SessionView: View {
                 }
                 Divider()
                 Toggle("Show Video Statistics", systemImage: "gauge.with.dots.needle.33percent", isOn: $showsStats)
+                #if os(macOS)
+                Toggle("Hide Mac Pointer", systemImage: "cursorarrow.slash", isOn: $hidesLocalCursor)
+                #endif
             } label: {
                 Label("Remote Keyboard", systemImage: "command.square")
             }
