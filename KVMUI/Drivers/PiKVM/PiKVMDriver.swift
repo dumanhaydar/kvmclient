@@ -11,6 +11,7 @@ final class PiKVMDriver: KVMDriver {
     private var socket: WebSocketConnection?
     private var ping: Task<Void, Never>?
     private var janus: JanusStream?
+    var peerConnection: RTCPeerConnection? { janus?.peerConnection }
     private var mjpeg: Task<Void, Never>?
     private var frames: FrameStream?
     private var keys = KeyTransitionTracker()

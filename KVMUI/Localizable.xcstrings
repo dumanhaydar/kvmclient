@@ -114,6 +114,16 @@
         }
       }
     },
+    "Bitrate": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Débit"
+          }
+        }
+      }
+    },
     "CSRF token not found on the TinyPilot login page.": {
       "localizations": {
         "fr": {
@@ -150,6 +160,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fermer"
+          }
+        }
+      }
+    },
+    "Codec": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Codec"
           }
         }
       }
@@ -314,6 +334,16 @@
         }
       }
     },
+    "Decoding": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Décodage"
+          }
+        }
+      }
+    },
     "Del": {
       "localizations": {
         "fr": {
@@ -350,6 +380,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Appareil de démonstration"
+          }
+        }
+      }
+    },
+    "Direct": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Direct"
           }
         }
       }
@@ -420,6 +460,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rechercher des KVM"
+          }
+        }
+      }
+    },
+    "Frame rate": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Images/s"
+          }
+        }
+      }
+    },
+    "Frames dropped": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Images perdues"
           }
         }
       }
@@ -564,6 +624,16 @@
         }
       }
     },
+    "Jitter buffer": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tampon de gigue"
+          }
+        }
+      }
+    },
     "KVM": {
       "shouldTranslate": false
     },
@@ -627,6 +697,16 @@
         }
       }
     },
+    "Measuring…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesure…"
+          }
+        }
+      }
+    },
     "My KVM": {
       "localizations": {
         "fr": {
@@ -683,6 +763,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Négociation WebRTC…"
+          }
+        }
+      }
+    },
+    "Network round trip": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aller-retour réseau"
           }
         }
       }
@@ -817,6 +907,16 @@
         }
       }
     },
+    "Packets lost": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paquets perdus"
+          }
+        }
+      }
+    },
     "Password": {
       "localizations": {
         "fr": {
@@ -827,12 +927,32 @@
         }
       }
     },
+    "Path": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chemin"
+          }
+        }
+      }
+    },
     "PiKVM session closed: %@": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Session PiKVM fermée : %@"
+          }
+        }
+      }
+    },
+    "Relayed (TURN)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Relayé (TURN)"
           }
         }
       }
@@ -873,6 +993,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Disposition du clavier distant"
+          }
+        }
+      }
+    },
+    "Resolution": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Résolution"
           }
         }
       }
@@ -967,6 +1097,16 @@
         }
       }
     },
+    "Show Video Statistics": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher les statistiques vidéo"
+          }
+        }
+      }
+    },
     "Sign In": {
       "localizations": {
         "fr": {
@@ -1046,6 +1186,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cette résolution n'est pas prise en charge par le KVM."
+          }
+        }
+      }
+    },
+    "Through NAT": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Via NAT"
           }
         }
       }

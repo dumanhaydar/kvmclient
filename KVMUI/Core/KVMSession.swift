@@ -26,6 +26,8 @@ final class KVMSession {
     private(set) var activeRoute: Route?
     /// Remote keyboard layout code ("fr-BE", "en_US"...), used to type text.
     private(set) var keyboardLayout: String?
+    /// Filled by `sampleStats()` while the statistics overlay is shown.
+    private(set) var stats: StreamStats?
 
     /// Lets the owner persist what was learned while connecting (detected kind, overlay addresses).
     @ObservationIgnored var onDeviceUpdate: ((KVMDevice) -> Void)?
@@ -36,6 +38,8 @@ final class KVMSession {
     @ObservationIgnored private var lastMouseButtons = 0
     @ObservationIgnored private var mouseFlushScheduled = false
     @ObservationIgnored private var typingTask: Task<Void, Never>?
+    @ObservationIgnored private var statsSampler = WebRTCStatsSampler()
+    @ObservationIgnored private var lastStatsSample: Date?
 
     init(device: KVMDevice) {
         self.device = device
@@ -144,6 +148,9 @@ final class KVMSession {
         typingTask?.cancel()
         typingTask = nil
         activeRoute = nil
+        stats = nil
+        statsSampler = WebRTCStatsSampler()
+        lastStatsSample = nil
         pendingMouse = nil
         lastMouseButtons = 0
         if case .connected = state { state = .idle }
@@ -212,6 +219,27 @@ final class KVMSession {
         pendingMouse = nil
         lastMouseButtons = mouse.buttons
         driver?.sendAbsoluteMouse(x: mouse.x, y: mouse.y, buttons: mouse.buttons)
+    }
+
+    // MARK: - Statistics
+
+    /// Refreshes `stats`. Call about once a second; figures are averaged since the previous call.
+    func sampleStats() async {
+        if let peer = driver?.peerConnection {
+            var sample = await statsSampler.sample(peer)
+            if sample.resolution == nil, sourceSize != .zero { sample.resolution = sourceSize }
+            stats = sample
+        } else if case .frames(let stream) = video {
+            let now = Date()
+            let frames = stream.takeFrameCount()
+            var sample = StreamStats()
+            if let last = lastStatsSample { sample.framesPerSecond = Double(frames) / now.timeIntervalSince(last) }
+            if sourceSize != .zero { sample.resolution = sourceSize }
+            lastStatsSample = now
+            stats = sample
+        } else {
+            stats = nil
+        }
     }
 
     /// One wheel notch; positive scrolls up.

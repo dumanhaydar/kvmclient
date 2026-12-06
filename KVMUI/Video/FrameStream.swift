@@ -20,17 +20,33 @@ final class FrameStream: @unchecked Sendable {
     private lazy var h264 = H264AnnexBParser()
     private var jpeg = JPEGScanner()
     private var decodingJPEG = false
+    private var renderedFrames = 0
 
     var renderer: FrameRenderer? {
         get { lock.withLock { _renderer } }
         set { lock.withLock { _renderer = newValue } }
     }
 
+    /// Frames handed to the renderer since the previous call (statistics overlay).
+    func takeFrameCount() -> Int {
+        lock.withLock {
+            defer { renderedFrames = 0 }
+            return renderedFrames
+        }
+    }
+
+    private func countFrame() {
+        lock.withLock { renderedFrames += 1 }
+    }
+
     /// Raw H.264 Annex B bytes, in any chunking. Pass `completeFrame` when `data` is exactly one
     /// access unit, to display it without waiting for the next one.
     func pushH264(_ data: Data, completeFrame: Bool = false) {
         queue.async { [self] in
-            for sample in h264.append(data, endOfAccessUnit: completeFrame) { renderer?.render(sample: sample) }
+            for sample in h264.append(data, endOfAccessUnit: completeFrame) {
+                renderer?.render(sample: sample)
+                countFrame()
+            }
         }
     }
 
@@ -44,6 +60,7 @@ final class FrameStream: @unchecked Sendable {
                 if let source = CGImageSourceCreateWithData(frame as CFData, nil),
                    let image = CGImageSourceCreateImageAtIndex(source, 0, nil) {
                     renderer?.render(image: image)
+                    countFrame()
                 }
                 queue.async { self.decodingJPEG = false }
             }
@@ -52,7 +69,10 @@ final class FrameStream: @unchecked Sendable {
 
     /// An already decoded frame (demo device).
     func pushImage(_ image: CGImage) {
-        queue.async { [self] in renderer?.render(image: image) }
+        queue.async { [self] in
+            renderer?.render(image: image)
+            countFrame()
+        }
     }
 
     /// A complete JPEG (e.g. one WebSocket message).

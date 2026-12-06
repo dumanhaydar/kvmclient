@@ -11,6 +11,7 @@ final class JetKVMDriver: KVMDriver {
     private let http: HTTPClient
     private var signaling: SignalingChannel?
     private var peer: RTCPeerConnection?
+    var peerConnection: RTCPeerConnection? { peer }
     private var peerDelegate: PeerDelegate?
     private var rpcChannel: RTCDataChannel?
     private var diskChannel: RTCDataChannel?

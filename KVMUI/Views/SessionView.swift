@@ -9,6 +9,7 @@ struct SessionView: View {
     @State private var capturesShortcuts = true
     @State private var showsSoftwareKeyboard = Screenshots.showsKeyboard
     @State private var showsReleaseHint = false
+    @AppStorage("showsStreamStats") private var showsStats = false
     #if os(iOS)
     @Environment(\.verticalSizeClass) private var verticalSizeClass
     #endif
@@ -62,6 +63,12 @@ struct SessionView: View {
                         .transition(.opacity)
                 }
                 #endif
+                if showsStats {
+                    StreamStatsOverlay(session: session)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
+                        .padding(12)
+                        .allowsHitTesting(false)
+                }
                 if let error = session.videoError {
                     statusCard(icon: "rectangle.slash", title: "No HDMI Signal", message: Self.videoErrorMessage(error))
                         .allowsHitTesting(false)
@@ -146,6 +153,8 @@ struct SessionView: View {
                         Text(choice.name).tag(choice.code)
                     }
                 }
+                Divider()
+                Toggle("Show Video Statistics", systemImage: "gauge.with.dots.needle.33percent", isOn: $showsStats)
             } label: {
                 Label("Remote Keyboard", systemImage: "command.square")
             }

@@ -18,6 +18,7 @@ final class JanusStream {
     private var transactions: [String: ([String: Any]) -> Void] = [:]
     private var keepalive: Task<Void, Never>?
     private var peer: RTCPeerConnection?
+    var peerConnection: RTCPeerConnection? { peer }
     private var peerDelegate: JanusPeerDelegate?
     private var iceServers: [RTCIceServer] = []
     private var watchDeadline = Date.distantFuture

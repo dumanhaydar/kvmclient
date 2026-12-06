@@ -102,10 +102,14 @@ protocol KVMDriver: AnyObject {
     /// Whether the remote keyboard layout is stored on the device (JetKVM) rather than only locally.
     var storesKeyboardLayout: Bool { get }
     func setKeyboardLayout(_ code: String)
+
+    /// The WebRTC connection carrying the video, for statistics.
+    var peerConnection: RTCPeerConnection? { get }
 }
 
 extension KVMDriver {
     var storesKeyboardLayout: Bool { false }
+    var peerConnection: RTCPeerConnection? { nil }
     func setKeyboardLayout(_ code: String) {}
 
     func sendKeyboardAndWait(keys: [UInt8], modifier: UInt8) async {
