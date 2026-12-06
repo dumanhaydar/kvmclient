@@ -36,8 +36,10 @@ IP-KVMs give you the screen, keyboard and mouse of another computer over the net
 
 ### 🖥️ Feels like sitting in front of it
 - **Hardware-decoded video** over WebRTC, raw H.264 (VideoToolbox) or MJPEG
+- **Low latency** — WebRTC frames are shown as soon as they are decoded, with no jitter buffer (~1 ms instead of ~40 ms on a LAN)
+- **Live video statistics** — frame rate, jitter buffer, decode time, network round trip, bitrate and path
 - **Pixel-exact window** — the window locks to the remote resolution and aspect ratio, no black bars
-- **Absolute pointer** mapped to the real picture, even when zoomed or letterboxed
+- **Absolute pointer** mapped to the real picture, even when zoomed or letterboxed; on the Mac only the remote pointer shows over the screen, so the two never drift apart
 
 </td>
 <td width="50%" valign="top">
@@ -95,7 +97,8 @@ No KVM at hand? **Try the demo**: a simulated server you can type into and click
 | Trackpad scroll | Mouse wheel | Tap, then drag | Hold the button: select, move windows |
 | Toolbar › Remote keyboard | Ctrl+Alt+Del, layouts, paste | Double tap | Double-click |
 | Toolbar › Capture ⌘ | Toggle shortcut capture | Two-finger tap | Right-click |
-| | | Pinch | Zoom (up to 6×) |
+| Toolbar › Mac pointer | Show the Mac pointer over the screen | Pinch | Zoom (up to 6×) |
+| Remote keyboard › Show video statistics | Latency overlay | Remote keyboard › Show video statistics | Latency overlay |
 | | | Two-finger drag | Pan while zoomed |
 | | | Two-finger double-tap | Zoom in / fit |
 
@@ -152,7 +155,7 @@ Pick your team under **Signing & Capabilities**, choose *My Mac* or a device, an
 KVMUI/
 ├── Core/        KVMSession, KVMDriver protocol, HTTP client, device detection
 ├── Drivers/     JetKVM · PiKVM · NanoKVM · TinyPilot, plus Janus, Socket.IO, WebSocket helpers
-├── Video/       H.264 Annex B → CMSampleBuffer, MJPEG scanner, layer-backed renderer
+├── Video/       H.264 Annex B → CMSampleBuffer, MJPEG scanner, layer-backed renderer, stream statistics
 ├── Input/       HID mapping, keyboard layouts, macOS event tap, iOS virtual keyboard
 ├── Views/       SwiftUI screens, remote screen view, window aspect lock
 └── Models/      Saved devices, Keychain
