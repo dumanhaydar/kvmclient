@@ -10,7 +10,7 @@ struct SessionView: View {
     @State private var showsSoftwareKeyboard = Screenshots.showsKeyboard
     @State private var showsReleaseHint = false
     @AppStorage("showsStreamStats") private var showsStats = false
-    @AppStorage("hidesLocalCursor") private var hidesLocalCursor = false
+    @AppStorage("showsLocalCursor") private var showsLocalCursor = false
     #if os(iOS)
     @Environment(\.verticalSizeClass) private var verticalSizeClass
     #endif
@@ -42,7 +42,7 @@ struct SessionView: View {
             case .connected:
                 RemoteScreenView(session: session,
                                  capturesSystemShortcuts: capturesShortcuts,
-                                 hidesLocalCursor: hidesLocalCursor,
+                                 hidesLocalCursor: !showsLocalCursor,
                                  showsSoftwareKeyboard: $showsSoftwareKeyboard)
                     #if os(iOS)
                     .ignoresSafeArea(.container)
@@ -157,9 +157,6 @@ struct SessionView: View {
                 }
                 Divider()
                 Toggle("Show Video Statistics", systemImage: "gauge.with.dots.needle.33percent", isOn: $showsStats)
-                #if os(macOS)
-                Toggle("Hide Mac Pointer", systemImage: "cursorarrow.slash", isOn: $hidesLocalCursor)
-                #endif
             } label: {
                 Label("Remote Keyboard", systemImage: "command.square")
             }
@@ -170,6 +167,11 @@ struct SessionView: View {
                 Label("Capture ⌘", systemImage: "command")
             }
             .help("Sends ⌘Tab, ⌘Space, ⌘Q… to the remote computer instead of macOS")
+
+            Toggle(isOn: $showsLocalCursor) {
+                Label("Mac Pointer", systemImage: "cursorarrow")
+            }
+            .help("Shows the Mac pointer over the remote screen, ahead of the remote one")
 
             if capturesShortcuts && !accessibilityTrusted && !SystemKeyInterceptor.isSandboxed && !Screenshots.isActive {
                 Button("Allow ⌘Tab", systemImage: "lock.shield") {

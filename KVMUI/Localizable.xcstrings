@@ -534,16 +534,6 @@
         }
       }
     },
-    "Hide Mac Pointer": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Masquer le pointeur du Mac"
-          }
-        }
-      }
-    },
     "Home": {
       "localizations": {
         "fr": {
@@ -703,6 +693,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Recherche du KVM…"
+          }
+        }
+      }
+    },
+    "Mac Pointer": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pointeur du Mac"
           }
         }
       }
@@ -1113,6 +1113,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Afficher les statistiques vidéo"
+          }
+        }
+      }
+    },
+    "Shows the Mac pointer over the remote screen, ahead of the remote one": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Affiche le pointeur du Mac sur l'écran distant, en avance sur le pointeur distant"
           }
         }
       }
