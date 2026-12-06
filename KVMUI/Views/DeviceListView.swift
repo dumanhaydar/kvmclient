@@ -6,7 +6,7 @@ struct DeviceListView: View {
     @State private var editing: KVMDevice?
     @State private var isAdding = false
     @State private var isDiscovering = false
-    @State private var columnVisibility = NavigationSplitViewVisibility.automatic
+    @State private var columnVisibility = NavigationSplitViewVisibility.all
 
     var body: some View {
         NavigationSplitView(columnVisibility: $columnVisibility) {
@@ -77,6 +77,12 @@ struct DeviceListView: View {
             Screenshots.applyOrientation()
             if Screenshots.opensDemo { selection = store.devices.first(where: \.isDemo)?.id }
             if Screenshots.keepsSidebar { columnVisibility = .all }
+        }
+        // Nothing open: the device list is the only thing to look at (also overrides the
+        // collapsed sidebar macOS restores from the last session).
+        .onAppear { if selection == nil { columnVisibility = .all } }
+        .onChange(of: selection) { _, selection in
+            if selection == nil { withAnimation { columnVisibility = .all } }
         }
         .sheet(isPresented: $isAdding) {
             DeviceEditorView(device: nil) { device, password in
