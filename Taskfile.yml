@@ -26,8 +26,11 @@ vars:
   # (e.g. to re-upload the same commit after Apple rejected a binary).
   BUILD:
     sh: echo "${BUILD:-$(git rev-list --count HEAD)}"
+  # Swift packages live in build/SourcePackages, pinned by Package.resolved: no update check, which
+  # otherwise can hang on a keychain prompt for github.com credentials.
+  PACKAGES: -clonedSourcePackagesDirPath build/SourcePackages -skipPackageUpdates
   VERSION:
-    sh: xcodebuild -project KVMUI.xcodeproj -showBuildSettings 2>/dev/null | awk '/ MARKETING_VERSION/ { print $3; exit }'
+    sh: xcodebuild -project KVMUI.xcodeproj -clonedSourcePackagesDirPath build/SourcePackages -skipPackageUpdates -showBuildSettings 2>/dev/null | awk '/ MARKETING_VERSION/ { print $3; exit }'
   # The API key does two jobs: uploading, and letting -allowProvisioningUpdates create and fetch
   # profiles without an Apple ID signed in to Xcode (impossible over SSH or on a build machine).
   AUTH: >-
@@ -51,7 +54,7 @@ tasks:
       - for: [macosx, iphonesimulator]
         cmd: >-
           xcodebuild -project {{.PROJECT}} -scheme {{.SCHEME}} -configuration Release -sdk {{.ITEM}}
-          -derivedDataPath build/check CODE_SIGNING_ALLOWED=NO build -quiet
+          -derivedDataPath build/check {{.PACKAGES}} CODE_SIGNING_ALLOWED=NO build -quiet
 
   screenshots:
     desc: Retake the iPhone and iPad App Store screenshots (LANGS="en fr")
@@ -180,7 +183,7 @@ tasks:
       - >-
         xcodebuild archive -project {{.PROJECT}} -scheme {{.SCHEME}} -configuration Release
         -destination "generic/platform={{.PLATFORM}}" -archivePath build/{{.DIR}}/KVMClient.xcarchive
-        CURRENT_PROJECT_VERSION={{.BUILD}} {{.EXTRA}} -allowProvisioningUpdates {{.AUTH}} -quiet
+        CURRENT_PROJECT_VERSION={{.BUILD}} {{.EXTRA}} {{.PACKAGES}} -allowProvisioningUpdates {{.AUTH}} -quiet
       - echo "✓ archived {{.DIR}} {{.VERSION}} ({{.BUILD}})"
 
   _export:
