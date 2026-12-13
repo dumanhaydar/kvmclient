@@ -38,6 +38,8 @@ final class KVMSession {
     @ObservationIgnored private var lastMouseButtons = 0
     @ObservationIgnored private var mouseFlushScheduled = false
     @ObservationIgnored private var lastMouseSent: Date?
+    /// Bumped on every disconnect, so a connection attempt still waiting can tell it was abandoned.
+    @ObservationIgnored private var attempts = 0
     @ObservationIgnored private var typingTask: Task<Void, Never>?
     @ObservationIgnored private var statsSampler = WebRTCStatsSampler()
     @ObservationIgnored private var lastStatsSample: Date?
@@ -54,8 +56,21 @@ final class KVMSession {
     func connect(credentials: Credentials) async {
         disconnect()
         if device.isDemo { return await connectDemo() }
+        let attempt = attempts
         state = .connecting(String(localized: "Looking for the KVM…"))
-        guard let http = await reachableClient() else {
+        var reachable = await reachableClient()
+        // The system blocks the local network until the user allows it, also while its prompt is
+        // still on screen: wait for that answer instead of reporting the KVM as unreachable.
+        if reachable == nil, let local = device.routes.first(where: { $0.kind == .local }),
+           await LocalNetworkAccess.status(of: local.host) == .denied {
+            state = .connecting(String(localized: "Waiting for local network access. Allow KVM Client when asked, or in Settings › Privacy & Security › Local Network."))
+            await LocalNetworkAccess.waitUntilAllowed(local.host) { self.attempts == attempt }
+            guard attempts == attempt else { return }
+            state = .connecting(String(localized: "Looking for the KVM…"))
+            reachable = await reachableClient()
+        }
+        guard attempts == attempt else { return }
+        guard let http = reachable else {
             let tried = device.routes.map { "\($0.kind.title) (\($0.host))" }.joined(separator: ", ")
             var message = String(localized: "No address answers: \(tried).")
             if device.routes.contains(where: { $0.kind != .local }) {
@@ -141,6 +156,7 @@ final class KVMSession {
     }
 
     func disconnect() {
+        attempts += 1
         driver?.disconnect()
         driver = nil
         http?.invalidate()

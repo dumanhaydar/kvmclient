@@ -7,6 +7,7 @@ struct DeviceListView: View {
     @State private var isAdding = false
     @State private var isDiscovering = false
     @State private var columnVisibility = NavigationSplitViewVisibility.all
+    @AppStorage("didShowPermissions") private var didShowPermissions = false
 
     var body: some View {
         NavigationSplitView(columnVisibility: $columnVisibility) {
@@ -83,6 +84,11 @@ struct DeviceListView: View {
         .onAppear { if selection == nil { columnVisibility = .all } }
         .onChange(of: selection) { _, selection in
             if selection == nil { withAnimation { columnVisibility = .all } }
+        }
+        .sheet(isPresented: Binding(get: { !didShowPermissions && !Screenshots.isActive },
+                                    set: { if !$0 { didShowPermissions = true } })) {
+            PermissionsView { didShowPermissions = true }
+                .interactiveDismissDisabled()
         }
         .sheet(isPresented: $isAdding) {
             DeviceEditorView(device: nil) { device, password in

@@ -30,6 +30,8 @@ final class LANScanner {
     /// The system refused local network access (iOS/macOS privacy setting, or its prompt is
     /// still on screen), so the sweep couldn't see anything.
     private(set) var isBlocked = false
+    /// The sweep is on hold until the user allows local network access.
+    private(set) var isWaitingForAccess = false
     private var task: Task<Void, Never>?
 
     private static let maxInFlight = 96
@@ -47,12 +49,20 @@ final class LANScanner {
         task?.cancel()
         task = nil
         isScanning = false
+        isWaitingForAccess = false
     }
 
     private func scan() async {
         let subnets = Self.localSubnets()
         networks = subnets.map(\.description)
         let hosts = subnets.flatMap(\.hosts)
+        // While the system prompt is on screen every probe would fail: wait for the answer.
+        if let first = hosts.first, await LocalNetworkAccess.status(of: first) == .denied {
+            isWaitingForAccess = true
+            await LocalNetworkAccess.waitUntilAllowed(first)
+            isWaitingForAccess = false
+            guard !Task.isCancelled else { return }
+        }
         var iterator = hosts.makeIterator()
         var finished = 0
 

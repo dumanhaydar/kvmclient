@@ -19,7 +19,13 @@ struct DiscoveryView: View {
                         row(found)
                     }
                 } header: {
-                    if scanner.isScanning {
+                    if scanner.isWaitingForAccess {
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text("Waiting for local network access. Allow KVM Client when asked, or in Settings › Privacy & Security › Local Network.")
+                            ProgressView()
+                        }
+                        .textCase(nil)
+                    } else if scanner.isScanning {
                         VStack(alignment: .leading, spacing: 6) {
                             Text("Searching \(scanner.networks.joined(separator: ", "))…")
                             ProgressView(value: scanner.progress)

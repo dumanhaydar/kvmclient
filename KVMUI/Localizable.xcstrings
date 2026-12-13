@@ -44,6 +44,16 @@
         }
       }
     },
+    "Accessibility": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accessibilité"
+          }
+        }
+      }
+    },
     "Add": {
       "localizations": {
         "fr": {
@@ -74,12 +84,52 @@
         }
       }
     },
+    "Allow": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autoriser"
+          }
+        }
+      }
+    },
+    "Allow what KVM Client needs now, so the system doesn't interrupt your first search or connection.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorisez dès maintenant ce dont KVM Client a besoin, pour que le système n'interrompe pas votre première recherche ou connexion."
+          }
+        }
+      }
+    },
     "Allow ⌘Tab": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Autoriser ⌘Tab"
+          }
+        }
+      }
+    },
+    "Allowed": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorisé"
+          }
+        }
+      }
+    },
+    "Allow…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autoriser…"
           }
         }
       }
@@ -104,12 +154,32 @@
         }
       }
     },
+    "Asked on first connection": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demandé à la première connexion"
+          }
+        }
+      }
+    },
     "Automatic Detection": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Détection automatique"
+          }
+        }
+      }
+    },
+    "Before You Start": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avant de commencer"
           }
         }
       }
@@ -280,6 +350,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Connexion refusée : %@"
+          }
+        }
+      }
+    },
+    "Continue": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuer"
           }
         }
       }
@@ -667,6 +747,16 @@
         }
       }
     },
+    "Local Network": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réseau local"
+          }
+        }
+      }
+    },
     "Local network": {
       "localizations": {
         "fr": {
@@ -877,6 +967,16 @@
         }
       }
     },
+    "Open Settings": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir les Réglages"
+          }
+        }
+      }
+    },
     "Opening signaling…": {
       "localizations": {
         "fr": {
@@ -913,6 +1013,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Optionnel"
+          }
+        }
+      }
+    },
+    "Optional. Sends system shortcuts such as ⌘Tab and ⌘Space to the remote computer instead of the Mac.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Facultatif. Envoie les raccourcis système comme ⌘Tab et ⌘Espace à l'ordinateur distant plutôt qu'au Mac."
           }
         }
       }
@@ -1003,6 +1113,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Disposition du clavier distant"
+          }
+        }
+      }
+    },
+    "Required. Finds your KVMs and connects to them on this network.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obligatoire. Pour trouver vos KVM et vous y connecter sur ce réseau."
           }
         }
       }
@@ -1319,6 +1439,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Flux vidéo terminé."
+          }
+        }
+      }
+    },
+    "Waiting for local network access. Allow KVM Client when asked, or in Settings › Privacy & Security › Local Network.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En attente de l'accès au réseau local. Autorisez KVM Client quand c'est demandé, ou dans Réglages › Confidentialité et sécurité › Réseau local."
           }
         }
       }
